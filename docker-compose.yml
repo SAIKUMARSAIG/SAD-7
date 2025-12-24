@@ -1,0 +1,68 @@
+version: '3.8'
+
+services:
+  backend:
+    build: ./backend
+    container_name: attendance_backend
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=mysql+pymysql://root:rootpassword@db:3306/major
+      - REDIS_URL=redis://redis:6379/0
+      # Override other settings here if needed
+      - PROJECT_NAME=Smart_Attendance_System
+      - DOMAIN=http://localhost:5173
+    depends_on:
+      - db
+      - redis
+    networks:
+      - app-network
+    volumes:
+      # Mount static files to persist uploaded images
+      - backend_static:/app/backend/static
+      # Uncomment the line below for live code reloading during development
+      # - ./backend:/app/backend
+
+  frontend:
+    build: ./frontend
+    container_name: attendance_frontend
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
+    networks:
+      - app-network
+
+  db:
+    image: mysql:8.0
+    container_name: attendance_db
+    command: --default-authentication-plugin=mysql_native_password
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: major
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    networks:
+      - app-network
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      timeout: 20s
+      retries: 10
+
+  redis:
+    image: redis:alpine
+    container_name: attendance_redis
+    ports:
+      - "6379:6379"
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge
+
+volumes:
+  mysql_data:
+  backend_static:

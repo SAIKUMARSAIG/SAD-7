@@ -1,0 +1,201 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Professional Light Theme (Slate Base with Indigo Primary) */
+    --background: 210 40% 98%; /* Soft Slate/White Mix */
+    --foreground: 222.2 84% 4.9%; /* Deep Slate Black */
+
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+
+    --primary: 221.2 83.2% 53.3%; /* Professional Blue (Blue-600) */
+    --primary-foreground: 210 40% 98%;
+
+    --secondary: 210 40% 96.1%; /* Light Blue/Gray */
+    --secondary-foreground: 222.2 47.4% 11.2%;
+
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+
+    --destructive: 0 84.2% 60.2%; /* Red-500 */
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 221.2 83.2% 53.3%;
+
+    --radius: 0.5rem;
+
+    /* Professional Chart Colors (Distinct & Clean) */
+    --chart-1: 221.2 83.2% 53.3%; /* Blue */
+    --chart-2: 173 58% 39%;       /* Teal */
+    --chart-3: 197 37% 24%;       /* Navy */
+    --chart-4: 43 96% 56%;        /* Amber */
+    --chart-5: 27 96% 61%;        /* Orange */
+  }
+
+  .dark {
+    /* Professional Dark Theme (Deep Slate) */
+    --background: 222.2 84% 4.9%; /* #020817 */
+    --foreground: 210 40% 98%;
+
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 217.2 91.2% 59.8%; /* Lighter Blue (Blue-400) */
+    --primary-foreground: 222.2 47.4% 11.2%;
+
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 224.3 76.3% 48%;
+
+    /* Dark Chart Colors (Slightly lighter/pastel for contrast) */
+    --chart-1: 220 70% 50%; /* Blue */
+    --chart-2: 160 60% 45%; /* Emerald */
+    --chart-3: 30 80% 55%;  /* Orange */
+    --chart-4: 280 65% 60%; /* Purple */
+    --chart-5: 340 75% 55%; /* Pink */
+  }
+
+  /* High Contrast Theme (Accessibility Focused) */
+  .high-contrast {
+    --background: 0 0% 0%; /* Black */
+    --foreground: 0 0% 100%; /* White */
+
+    --card: 0 0% 0%;
+    --card-foreground: 0 0% 100%;
+
+    --popover: 0 0% 0%;
+    --popover-foreground: 0 0% 100%;
+
+    --primary: 60 100% 50%; /* Pure Yellow */
+    --primary-foreground: 0 0% 0%;
+
+    --secondary: 0 0% 20%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 0 0% 20%;
+    --muted-foreground: 0 0% 80%;
+
+    --accent: 180 100% 50%; /* Cyan */
+    --accent-foreground: 0 0% 0%;
+
+    --destructive: 0 100% 50%; /* Red */
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 100%;
+    --input: 0 0% 100%;
+    --ring: 60 100% 50%;
+
+    --chart-1: 60 100% 50%;  /* Yellow */
+    --chart-2: 180 100% 50%; /* Cyan */
+    --chart-3: 300 100% 50%; /* Magenta */
+    --chart-4: 120 100% 50%; /* Green */
+    --chart-5: 39 100% 50%;  /* Orange */
+  }
+  /* Glass Theme (Vibrant & Translucent) */
+  .glass {
+    --background: 240 10% 4%; /* Deep Dark */
+    --foreground: 0 0% 100%;
+
+    /* Very transparent cards to show off background */
+    --card: 240 10% 10%; 
+    --card-foreground: 0 0% 100%;
+
+    --popover: 240 10% 10%;
+    --popover-foreground: 0 0% 100%;
+
+    --primary: 326 100% 60%; /* Vivid Pink/Magenta */
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 240 20% 20%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 240 20% 20%;
+    --muted-foreground: 240 20% 70%;
+
+    --accent: 260 50% 50%; /* Purple */
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 100% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 100%;
+    --input: 240 20% 20%;
+    --ring: 326 100% 60%;
+
+    /* Neon Chart Colors */
+    --chart-1: 326 100% 60%;  /* Pink */
+    --chart-2: 260 100% 60%;  /* Purple */
+    --chart-3: 190 100% 50%;  /* Cyan */
+    --chart-4: 45 100% 50%;   /* Yellow */
+    --chart-5: 15 100% 60%;   /* Orange */
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground transition-colors duration-300;
+  }
+  
+  /* Glass Theme Background Effect */
+  .glass body {
+    background: radial-gradient(circle at top left, #2d1b4e, #000000, #1a1a2e);
+    background-attachment: fixed;
+  }
+}
+
+@layer utilities {
+  .safe-area-pb {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .no-scrollbar::-webkit-scrollbar {
+      display: none;
+  }
+  .no-scrollbar {
+      -ms-overflow-style: none;  /* IE and Edge */
+      scrollbar-width: none;  /* Firefox */
+  }
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: hsl(var(--muted-foreground) / 0.3);
+    border-radius: 99px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--muted-foreground) / 0.5);
+  }
+}

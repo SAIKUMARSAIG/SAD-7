@@ -1,0 +1,20 @@
+fastapi>=0.111.0
+uvicorn[standard]>=0.30.0
+sqlalchemy>=2.0.0
+alembic
+pydantic>=2.0.0
+pydantic-settings
+python-jose[cryptography]
+passlib[bcrypt]
+python-multipart
+celery
+redis
+requests
+face-recognition
+opencv-python
+numpy
+pandas
+email-validator
+# mysqldb removed in favor of pymysql for better Windows compatibility
+pymysql
+httpx
